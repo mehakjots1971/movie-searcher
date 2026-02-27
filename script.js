@@ -6,7 +6,7 @@
 // =========================================================================
 // Configuration & State
 // =========================================================================
-const API_KEY = "5f9b5c2a"; // Note: Replace with actual OMDb API key if provided by user, using a dummy/common public one for structure if none
+let API_KEY = ""; // Will be fetched from the backend server
 const BASE_URL = "https://www.omdbapi.com/";
 
 const state = {
@@ -61,9 +61,30 @@ const UI = {
 // =========================================================================
 function init() {
   setupEventListeners();
-  // Optional: Load popular movies initially, but standard OMDb doesn't support generic 'popular' lists well.
-  // For now, we show a welcome message.
-  showWelcomeState();
+  fetchApiKeyAndStart();
+}
+
+async function fetchApiKeyAndStart() {
+  try {
+    const response = await fetch("/api/key");
+    const data = await response.json();
+
+    if (data.apiKey) {
+      API_KEY = data.apiKey;
+      showWelcomeState();
+    } else {
+      showErrorState(
+        "Initialization Error",
+        "API Key not found on the server.",
+      );
+    }
+  } catch (error) {
+    showErrorState(
+      "Connection Error",
+      "Could not connect to the backend server to retrieve configuration. Ensure the server is running.",
+    );
+    console.error("Error fetching API key:", error);
+  }
 }
 
 function setupEventListeners() {
@@ -453,7 +474,10 @@ function toggleFavoritesView() {
   updateFavToggleUI();
 
   if (state.isViewingFavorites) {
-    // Clear search input
+    // Save current active search view before switching
+    state.previousQuery = state.searchQuery;
+
+    // Clear search input temporarily
     UI.searchInput.value = "";
     UI.clearSearchBtn.classList.add("hidden");
     state.searchQuery = "";
@@ -461,7 +485,10 @@ function toggleFavoritesView() {
     displayFavorites();
   } else {
     // Switch back to search view
+    state.searchQuery = state.previousQuery || "";
+    UI.searchInput.value = state.searchQuery;
     if (state.searchQuery) {
+      UI.clearSearchBtn.classList.remove("hidden");
       loadAndDisplayMovies();
     } else {
       showWelcomeState();
