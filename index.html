@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineSearch - Discover Movies</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-effects">
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+      <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header class="navbar glass-header">
+      <div class="container nav-content">
+        <div class="logo">
+          <i class="fa-solid fa-film gradient-text"></i>
+          <span class="logo-text"
+            >Cine<span class="gradient-text">Search</span></span
+          >
+        </div>
+        <nav>
+          <button
+            id="toggle-favorites-btn"
+            class="btn btn-outline"
+            aria-label="Toggle Favorites View"
+          >
+            <i class="fa-solid fa-heart"></i>
+            <span class="btn-text">My Favorites</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Hero Section & Search -->
+      <section class="hero-section text-center">
+        <h1 class="hero-title">
+          Find Your Next <br />
+          <span class="gradient-text">Cinematic Adventure</span>
+        </h1>
+        <p class="hero-subtitle">
+          Search thousands of movies, discover details, and curate your
+          favorites.
+        </p>
+
+        <form id="search-form" class="search-container">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Search for movies (e.g., Inception)..."
+              required
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="clear-btn hidden"
+              aria-label="Clear Search"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <button type="submit" class="btn btn-primary search-btn">
+            Search
+          </button>
+        </form>
+
+        <!-- Filter/Sort (Optional embellishment for UI) -->
+        <div class="filters-container hidden" id="filters-container">
+          <p class="results-info" id="results-count">
+            Showing results for
+            <span id="current-query-display" class="highlight">"Batman"</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Dynamic Content Area -->
+      <section class="content-section">
+        <!-- Loading Indicator -->
+        <div id="loading-spinner" class="spinner-container hidden">
+          <div class="loader"></div>
+          <p>Loading magic...</p>
+        </div>
+
+        <!-- Error/Info Messages -->
+        <div id="message-container" class="message-container hidden">
+          <!-- Content injected via JS -->
+        </div>
+
+        <!-- Movie Grid -->
+        <div id="movie-grid" class="movie-grid">
+          <!-- Movie Cards injected here via JS -->
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-container" class="pagination-container hidden">
+          <button id="prev-btn" class="btn btn-secondary btn-icon" disabled>
+            <i class="fa-solid fa-arrow-left"></i> Prev
+          </button>
+          <div class="page-info">
+            Page <span id="current-page">1</span> of
+            <span id="total-pages">1</span>
+          </div>
+          <button id="next-btn" class="btn btn-secondary btn-icon">
+            Next <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+      <div class="container footer-content text-center">
+        <p>
+          &copy; 2026 CineSearch. Powered by
+          <a
+            href="http://www.omdbapi.com/"
+            target="_blank"
+            class="gradient-text"
+            >OMDb API</a
+          >.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Movie Detail Modal (Hidden by default) -->
+    <div id="movie-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <button id="close-modal-btn" class="btn-close" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-body" id="modal-body-content">
+          <!-- Modal details injected via JS -->
+          <div id="modal-loader" class="spinner-container">
+            <div class="loader"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
